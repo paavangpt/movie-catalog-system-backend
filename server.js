@@ -5,14 +5,13 @@ const cors = require("cors");
 const app = express();
 app.use(
     cors({
-        origin: "*", // Or better, your frontend's URL like "http://localhost:3000"
+        origin: "*", 
         methods: ["GET", "POST", "PUT", "DELETE"],
         allowedHeaders: "*"
     })
 );
 app.use(express.json());
 
-// MySQL connection
 const db = mysql.createConnection({
     host: "localhost",
     user: "root",
@@ -33,7 +32,7 @@ app.get("/api/movies", (req, res) => {
     });
 });
 
-// Add a new movie
+// Add a new movi
 app.post("/api/movies", (req, res) => {
     const { title, director, release_year, rating } = req.body;
     db.query(
